@@ -1,0 +1,12 @@
+# Perfil opcional: autenticación con Keycloak (OIDC). Se combina con dev o prod: --spring.profiles.active=dev,keycloak
+# Keycloak autentica (usuario = DNI); roles y permisos siguen en la base de datos de SICE-DREI.
+sice:
+  seguridad:
+    keycloak:
+      habilitado: true
+      # "iss" de los tokens tal como lo ve el navegador (Keycloak publicado detrás de nginx en /auth).
+      emisor: ${SICE_KEYCLOAK_EMISOR:http://localhost:8081/auth/realms/sice}
+      # Claves públicas, por la red interna de Docker.
+      jwk-set-uri: ${SICE_KEYCLOAK_JWKS:http://keycloak:8080/auth/realms/sice/protocol/openid-connect/certs}
+      audiencia: sice-api
+      cliente: sice-web

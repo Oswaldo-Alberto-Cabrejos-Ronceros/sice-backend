@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Acta de adjudicación</title>
+    <th:block th:replace="~{plantillas/fragmentos :: estilos}"></th:block>
+</head>
+<body>
+<div th:replace="~{plantillas/fragmentos :: cabecera('Acta de adjudicación de plaza')}"></div>
+<p th:text="${numero + ' · ' + convocatoria}"></p>
+<table class="datos">
+    <tr><td class="etiqueta">Docente</td><td th:text="${postulante + ' (DNI ' + dni + ')'}"></td></tr>
+    <tr><td class="etiqueta">Orden de mérito</td><td th:text="${'Puesto ' + puesto + ' · puntaje ' + puntaje}"></td></tr>
+    <tr><td class="etiqueta">Plaza</td><td th:text="${plaza}"></td></tr>
+    <tr><td class="etiqueta">Institución educativa</td><td th:text="${institucion}"></td></tr>
+    <tr><td class="etiqueta">Distrito / UGEL</td><td th:text="${distrito + ' · ' + ugel}"></td></tr>
+    <tr><td class="etiqueta">Cargo</td><td th:text="${cargo}"></td></tr>
+    <tr><td class="etiqueta">Tiempo de traslado estimado</td><td th:text="${minutos + ' minutos'}"></td></tr>
+    <tr><td class="etiqueta">Modalidad</td><td th:text="${modalidad}"></td></tr>
+    <tr><td class="etiqueta">Fecha y hora</td><td th:text="${fecha}"></td></tr>
+</table>
+<div class="firma">
+    <strong>Docente:</strong> <span th:text="${firmaDocente}"></span><br/>
+    <strong>Comité de Evaluación:</strong> adjudicación registrada en el sistema con reserva atómica de la plaza.
+</div>
+<div class="pie">La integridad de esta acta puede verificarse con el hash SHA-256 registrado en la bitácora de auditoría (evento E5).</div>
+</body>
+</html>

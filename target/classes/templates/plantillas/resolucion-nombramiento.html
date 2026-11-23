@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Resolución de nombramiento</title>
+    <th:block th:replace="~{plantillas/fragmentos :: estilos}"></th:block>
+</head>
+<body>
+<div th:replace="~{plantillas/fragmentos :: cabecera('Resolución Directoral Regional')}"></div>
+<div class="marca" th:if="${proyecto}">PROYECTO · SIN VALOR HASTA SU FIRMA</div>
+<p><strong th:text="${'R.D.R. N.° ' + numero}"></strong> · Ica, <span th:text="${fecha}"></span></p>
+<p><strong>VISTO:</strong> el acta de adjudicación <span th:text="${acta}"></span> del <span th:text="${convocatoria}"></span>,
+    cuya integridad consta con el hash <span class="hash" th:text="${hashActa}"></span>.</p>
+<p><strong>CONSIDERANDO:</strong> que el docente obtuvo la plaza en estricto orden de mérito, conforme a las normas del
+    concurso y a la Ley N.° 29944, Ley de Reforma Magisterial, y su Reglamento.</p>
+<p><strong>SE RESUELVE:</strong></p>
+<p><strong>Artículo 1.°</strong> NOMBRAR a <strong th:text="${postulante}"></strong>, con DNI <span th:text="${dni}"></span>,
+    en la plaza <span th:text="${plaza}"></span> de la <span th:text="${institucion}"></span>, distrito de
+    <span th:text="${distrito}"></span>, jurisdicción de la <span th:text="${ugel}"></span>, en el cargo de
+    <span th:text="${cargo}"></span>.</p>
+<p><strong>Artículo 2.°</strong> DISPONER su registro en el escalafón y la notificación de la presente resolución.</p>
+<div class="firma" th:if="${firma != null}">
+    Firmado digitalmente por <strong th:text="${firma.firmante}"></strong> el <span th:text="${firma.fecha}"></span>.<br/>
+    Certificado: <span th:text="${firma.certificado}"></span> · Emisor: <span th:text="${firma.emisor}"></span> ·
+    Algoritmo: <span th:text="${firma.algoritmo}"></span><br/>
+    Hash del contenido firmado: <span class="hash" th:text="${firma.hashContenido}"></span>
+</div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+spring:
+  config:
+    # Credenciales locales (SMTP, S3) en backend/.env, que no se sube al repositorio: ver backend/.env.example.
+    import: optional:file:.env[.properties]
+  mail:
+    # Por defecto Mailpit (infra/docker-compose): bandeja de prueba en http://localhost:8025.
+    # Para enviar correos reales defina SICE_SMTP_* (ver backend/.env.example).
+    host: ${SICE_SMTP_HOST:localhost}
+    port: ${SICE_SMTP_PUERTO:1025}
+    username: ${SICE_SMTP_USUARIO:}
+    password: ${SICE_SMTP_CLAVE:}
+    properties:
+      mail.smtp.auth: ${SICE_SMTP_AUTH:false}
+      mail.smtp.starttls.enable: ${SICE_SMTP_STARTTLS:false}
+      mail.smtp.ssl.enable: ${SICE_SMTP_SSL:false}
+  flyway:
+    # SEED DESACTIVADO: Se retira 'classpath:db/seed/dev' para que Flyway no verifique ni ejecute
+    # el script V9000__convocatoria_demo.sql cada vez que despierte una instancia en Cloud Run.
+    # Para reactivar, restaurar: locations: classpath:db/migration,classpath:db/seed/dev
+    locations: classpath:db/migration
+    user: ${SICE_DB_PROPIETARIO:sice_owner}
+    password: ${SICE_DB_PROPIETARIO_CLAVE:sice_owner}
+
+sice:
+  integracion:
+    simulado:
+      # Sin pasarela SMS real: el código de firma se muestra en pantalla (solo desarrollo).
+      mostrar-codigo: true
+  seguridad:
+    cookie-refresco:
+      # En desarrollo local no hay HTTPS.
+      segura: false
+    origenes-permitidos: ${SICE_CORS:http://localhost:4200,http://localhost:8081}
+
+logging:
+  level:
+    pe.gob.dreica.sice: DEBUG

@@ -1,0 +1,164 @@
+spring:
+  application:
+    name: sice-drei
+  profiles:
+    default: dev
+  datasource:
+    url: ${SICE_DB_URL:jdbc:postgresql://localhost:5432/sice}
+    username: ${SICE_DB_USUARIO:sice_app}
+    password: ${SICE_DB_CLAVE:sice_app}
+  jpa:
+    open-in-view: false
+    # El esquema lo gobierna Flyway; las pruebas de integración verifican el mapeo.
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    # Flyway recorre las subcarpetas: cada proceso nuevo solo agrega db/migration/<proceso>/ (ver la guía).
+    locations: classpath:db/migration
+  mail:
+    # Tiempos máximos: un servidor de correo lento no debe colgar los envíos (se reintentan).
+    properties:
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+  threads:
+    virtual:
+      enabled: true
+  modulith:
+    events:
+      # Reintenta al arrancar los eventos asíncronos que no terminaron (p. ej. verificación PIDE interrumpida).
+      republish-outstanding-events-on-restart: true
+      jdbc:
+        schema-initialization:
+          enabled: false
+  jackson:
+    deserialization:
+      # Jackson 3 falla por defecto si falta un campo primitivo (boolean); aquí se toma su valor por defecto.
+      fail-on-null-for-primitives: false
+  web:
+    # Mensajes de validación y formatos en español del Perú, sin depender del navegador.
+    locale: es_PE
+    locale-resolver: fixed
+  mvc:
+    problemdetails:
+      enabled: true
+  data:
+    web:
+      pageable:
+        # Formato estable: { content: [...], page: { size, number, totalElements, totalPages } }
+        serialization-mode: via-dto
+        max-page-size: 200
+
+server:
+  error:
+    include-stacktrace: never
+    include-message: never
+  forward-headers-strategy: framework
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  health:
+    mail:
+      # Un SMTP caído no debe marcar la aplicación como caída (Docker no levantaría el portal): los avisos por
+      # correo fallidos se reintentan y la casilla electrónica sigue funcionando.
+      enabled: false
+  metrics:
+    tags:
+      application: sice-drei
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+sice:
+  portal:
+    url-base: ${SICE_URL_BASE:http://localhost:4200}
+    url-consulta: ${SICE_URL_CONSULTA:http://localhost:4200/consulta}
+  archivos:
+    # local = carpeta del servidor (volumen Docker) · s3 = bucket S3 (Amazon S3 o compatible)
+    almacen: ${SICE_ALMACEN:local}
+    directorio: ${SICE_ARCHIVOS:./data/archivos}
+    tamano-maximo: 10MB
+    s3:
+      bucket: ${SICE_S3_BUCKET:}
+      region: ${SICE_S3_REGION:us-east-1}
+      # Solo para servicios compatibles (Cloudflare R2, MinIO…); vacío en Amazon S3.
+      endpoint: ${SICE_S3_ENDPOINT:}
+      prefijo: ${SICE_S3_PREFIJO:documentos}
+      # true para MinIO (bucket en la ruta de la URL).
+      ruta-completa: ${SICE_S3_RUTA_COMPLETA:false}
+      # Vacías = credenciales del entorno (variables AWS_ACCESS_KEY_ID/AWS_SECRET_ACCESS_KEY o rol IAM).
+      clave-acceso: ${SICE_S3_CLAVE_ACCESO:}
+      clave-secreta: ${SICE_S3_CLAVE_SECRETA:}
+  limite-tasa:
+    habilitado: true
+    # Por IP y por regla; se aplica la primera que coincide.
+    reglas:
+      - { ruta: /api/auth/login, solicitudes-por-minuto: 10 }
+      - { ruta: /api/auth/refresh, solicitudes-por-minuto: 30 }
+      - { ruta: /api/publico/registro/**, solicitudes-por-minuto: 10 }
+      - { ruta: /api/publico/expedientes/**, solicitudes-por-minuto: 30 }
+      - { ruta: /api/publico/**, solicitudes-por-minuto: 120 }
+  seguridad:
+    jwt:
+      emisor: https://sice.dreica.gob.pe
+      duracion-acceso: 15m
+      duracion-refresco: 8h
+      clave-privada: ${SICE_JWT_CLAVE_PRIVADA:}
+      clave-publica: ${SICE_JWT_CLAVE_PUBLICA:}
+    maximo-intentos: 5
+    duracion-bloqueo: 15m
+    cookie-refresco:
+      nombre: sice_refresh
+      segura: true
+      ruta: /api/auth
+    origenes-permitidos: ${SICE_CORS:http://localhost:4200}
+    keycloak:
+      habilitado: false
+  consentimiento:
+    textos:
+      - finalidad: TRATAMIENTO_DATOS_TRAMITES
+        version: "2026.1"
+        titulo: Consentimiento para el tratamiento de datos personales
+        contenido: >-
+          De conformidad con la Ley N.º 29733, Ley de Protección de Datos Personales, y su Reglamento,
+          autorizo a la Dirección Regional de Educación de Ica a tratar mis datos personales (identidad,
+          contacto, formación académica y documentos que presente) con la única finalidad de gestionar mis
+          trámites y procesos de contratación y nombramiento. Mis datos podrán verificarse con entidades
+          públicas a través de la Plataforma de Interoperabilidad del Estado (PIDE). En las publicaciones y
+          datos abiertos solo se mostrarán datos minimizados. Puedo ejercer mis derechos de acceso,
+          rectificación, cancelación y oposición, y revocar este consentimiento en cualquier momento desde
+          mi perfil, sin efecto retroactivo sobre los trámites ya realizados.
+  semilla:
+    contrasena: ${SICE_SEMILLA_CLAVE:Sice2026!Demo}
+  integracion:
+    tiempo-maximo: 3s
+    simulado:
+      latencia-maxima: 600ms
+      no-disponibles: []
+      mostrar-codigo: false
+  nombramiento:
+    intervalo-vencimientos: 5s
+  notificaciones:
+    # Con Gmail u Outlook debe ser la misma cuenta del usuario SMTP (si no, el proveedor lo cambia o lo rechaza).
+    remitente: ${SICE_CORREO_REMITENTE:no-responder@dreica.gob.pe}
+    remitente-nombre: ${SICE_CORREO_NOMBRE:SICE-DREI · DRE Ica}
+    intervalo-recordatorios: 15m

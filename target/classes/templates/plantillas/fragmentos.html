@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <th:block th:fragment="estilos">
+        <style>
+            @page { size: A4; margin: 18mm 16mm; }
+            body { font-family: Helvetica, Arial, sans-serif; font-size: 10.5pt; color: #1f2933; line-height: 1.4; }
+            .cabecera { border-bottom: 2px solid #8b1d1d; padding-bottom: 6px; margin-bottom: 14px; }
+            .entidad { font-size: 9pt; color: #52606d; }
+            h1 { font-size: 15pt; margin: 4px 0 0 0; color: #8b1d1d; }
+            h2 { font-size: 12pt; margin: 14px 0 6px 0; }
+            table { width: 100%; border-collapse: collapse; }
+            .datos td { padding: 3px 0; vertical-align: top; }
+            .datos td.etiqueta { width: 34%; color: #52606d; }
+            .firma { margin-top: 22px; border: 1px solid #cbd2d9; padding: 10px; font-size: 9pt; background: #f8fafc; }
+            .hash { font-family: Courier, monospace; font-size: 7.5pt; word-break: break-all; }
+            .pie { margin-top: 16px; font-size: 8.5pt; color: #52606d; }
+            .marca { color: #b3261e; font-weight: bold; font-size: 11pt; border: 2px solid #b3261e; padding: 4px; text-align: center; }
+            .qr { float: right; width: 120px; height: 120px; margin-left: 12px; }
+            ol li, ul li { margin-bottom: 4px; }
+        </style>
+    </th:block>
+</head>
+<body>
+<div th:fragment="cabecera(titulo)" class="cabecera">
+    <div class="entidad">GOBIERNO REGIONAL DE ICA · DIRECCIÓN REGIONAL DE EDUCACIÓN DE ICA</div>
+    <h1 th:text="${titulo}">Título</h1>
+</div>
+</body>
+</html>

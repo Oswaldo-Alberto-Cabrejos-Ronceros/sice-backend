@@ -1,0 +1,22 @@
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/seed/dev
+
+sice:
+  integracion:
+    simulado:
+      latencia-maxima: 0ms
+      mostrar-codigo: true
+  nombramiento:
+    # Las pruebas invocan los vencimientos y recordatorios de forma explícita.
+    intervalo-vencimientos: 1h
+  notificaciones:
+    intervalo-recordatorios: 1h
+  archivos:
+    directorio: ${java.io.tmpdir}/sice-test-archivos
+  limite-tasa:
+    # Se prueba aparte (LimitadorTasaFiltroTest); aquí todas las solicitudes vienen de 127.0.0.1.
+    habilitado: false
+  seguridad:
+    cookie-refresco:
+      segura: false

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Declaraciones juradas</title>
+    <th:block th:replace="~{plantillas/fragmentos :: estilos}"></th:block>
+</head>
+<body>
+<div th:replace="~{plantillas/fragmentos :: cabecera('Declaraciones juradas')}"></div>
+<p>Yo, <strong th:text="${postulante}"></strong>, identificado(a) con DNI <span th:text="${dni}"></span>, declaro bajo
+    juramento:</p>
+<ol>
+    <li>Que la información y los documentos presentados en el expediente <span th:text="${expediente}"></span> son veraces.</li>
+    <li>No estar inhabilitado(a) para el ejercicio de la función pública ni registrado(a) en el Registro Nacional de Sanciones contra Servidores Civiles.</li>
+    <li>No tener sanciones administrativas vigentes ni haber sido condenado(a) por los delitos previstos en la Ley N.° 29988.</li>
+    <li>No tener incompatibilidad de funciones ni percibir otra remuneración del Estado que lo impida.</li>
+    <li>Conocer que la falsedad en lo declarado acarrea responsabilidad administrativa, civil y penal.</li>
+</ol>
+<div class="firma">
+    Firmado electrónicamente el <span th:text="${fechaFirma}"></span>. Código de verificación:
+    <span class="hash" th:text="${codigoVerificacion}"></span>
+</div>
+</body>
+</html>

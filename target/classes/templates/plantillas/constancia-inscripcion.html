@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Constancia de inscripción</title>
+    <th:block th:replace="~{plantillas/fragmentos :: estilos}"></th:block>
+</head>
+<body>
+<div th:replace="~{plantillas/fragmentos :: cabecera('Constancia de inscripción')}"></div>
+<img class="qr" th:src="${qr}" alt="QR"/>
+<p th:text="${convocatoria}">Convocatoria</p>
+<table class="datos">
+    <tr><td class="etiqueta">Expediente</td><td th:text="${expediente}"></td></tr>
+    <tr><td class="etiqueta">Postulante</td><td th:text="${postulante}"></td></tr>
+    <tr><td class="etiqueta">DNI</td><td th:text="${dni}"></td></tr>
+    <tr><td class="etiqueta">Especialidad / nivel</td><td th:text="${especialidad + ' · ' + nivel}"></td></tr>
+    <tr><td class="etiqueta">UGEL de postulación</td><td th:text="${ugel}"></td></tr>
+    <tr><td class="etiqueta">Tipo de plaza</td><td th:text="${tipos}"></td></tr>
+    <tr><td class="etiqueta">Sede del examen</td><td th:text="${sede}"></td></tr>
+    <tr><td class="etiqueta">Fecha y hora del examen</td><td th:text="${fechaExamen}"></td></tr>
+    <tr><td class="etiqueta">Inscrito el</td><td th:text="${inscritoEn}"></td></tr>
+</table>
+<div class="firma">Declaración jurada de veracidad firmada electrónicamente al momento de la inscripción.</div>
+<div class="pie">
+    Presente esta constancia (impresa o en su celular) y su DNI el día del examen: el Comité escaneará el código QR
+    para validar su identidad. Consulte el estado de su expediente en <span th:text="${enlace}"></span>.
+</div>
+</body>
+</html>

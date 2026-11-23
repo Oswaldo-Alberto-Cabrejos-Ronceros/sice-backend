@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>FUT</title>
+    <th:block th:replace="~{plantillas/fragmentos :: estilos}"></th:block>
+</head>
+<body>
+<div th:replace="~{plantillas/fragmentos :: cabecera('Formulario Único de Trámite (FUT)')}"></div>
+<h2>I. Resumen de la solicitud</h2>
+<p>Presento mi expediente para el concurso de nombramiento docente y solicito su evaluación.</p>
+<h2>II. Dependencia a la que se dirige</h2>
+<p>Comité de Evaluación · <span th:text="${ugel}"></span></p>
+<h2>III. Datos del solicitante</h2>
+<table class="datos">
+    <tr><td class="etiqueta">Apellidos y nombres</td><td th:text="${postulante}"></td></tr>
+    <tr><td class="etiqueta">DNI</td><td th:text="${dni}"></td></tr>
+    <tr><td class="etiqueta">Domicilio (RENIEC)</td><td th:text="${domicilio}"></td></tr>
+    <tr><td class="etiqueta">Celular / correo</td><td th:text="${celular + ' · ' + correo}"></td></tr>
+    <tr><td class="etiqueta">Formación</td><td th:text="${institucionFormacion + ' (' + anioEgreso + ')'}"></td></tr>
+</table>
+<h2>IV. Fundamentación</h2>
+<p>Postulo a una plaza de <span th:text="${especialidad + ' · ' + nivel}"></span>, expediente
+    <strong th:text="${expediente}"></strong>.</p>
+<div class="firma">
+    Firmado electrónicamente por <strong th:text="${postulante}"></strong> el <span th:text="${fechaFirma}"></span>
+    con código enviado a su celular. Código de verificación: <span class="hash" th:text="${codigoVerificacion}"></span>
+</div>
+</body>
+</html>

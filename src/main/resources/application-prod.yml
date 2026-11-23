@@ -1,0 +1,29 @@
+spring:
+  mail:
+    host: ${SICE_SMTP_HOST}
+    port: ${SICE_SMTP_PUERTO:587}
+    username: ${SICE_SMTP_USUARIO:}
+    password: ${SICE_SMTP_CLAVE:}
+    properties:
+      mail.smtp.auth: ${SICE_SMTP_AUTH:true}
+      mail.smtp.starttls.enable: ${SICE_SMTP_STARTTLS:true}
+      mail.smtp.starttls.required: ${SICE_SMTP_STARTTLS:true}
+      # Puerto 465 (SSL directo) en lugar de 587 (STARTTLS): SICE_SMTP_SSL=true y SICE_SMTP_STARTTLS=false.
+      mail.smtp.ssl.enable: ${SICE_SMTP_SSL:false}
+  flyway:
+    user: ${SICE_DB_PROPIETARIO}
+    password: ${SICE_DB_PROPIETARIO_CLAVE}
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+sice:
+  semilla:
+    contrasena: ""
+
+logging:
+  level:
+    root: INFO

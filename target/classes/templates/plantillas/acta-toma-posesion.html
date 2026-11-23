@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Acta de toma de posesión</title>
+    <th:block th:replace="~{plantillas/fragmentos :: estilos}"></th:block>
+</head>
+<body>
+<div th:replace="~{plantillas/fragmentos :: cabecera('Acta de toma de posesión del cargo')}"></div>
+<p>En cumplimiento de la R.D.R. N.° <span th:text="${resolucion}"></span>, se deja constancia de que
+    <strong th:text="${postulante}"></strong>, con DNI <span th:text="${dni}"></span>, asume funciones en:</p>
+<table class="datos">
+    <tr><td class="etiqueta">Institución educativa</td><td th:text="${institucion}"></td></tr>
+    <tr><td class="etiqueta">Cargo</td><td th:text="${cargo}"></td></tr>
+    <tr><td class="etiqueta">Plaza</td><td th:text="${plaza}"></td></tr>
+    <tr><td class="etiqueta">Fecha de asunción</td><td th:text="${fechaAsuncion}"></td></tr>
+    <tr><td class="etiqueta">Registro escalafonario</td><td th:text="${escalafon}"></td></tr>
+</table>
+<div class="firma">Firmado electrónicamente por el docente el <span th:text="${fechaFirma}"></span>.</div>
+</body>
+</html>

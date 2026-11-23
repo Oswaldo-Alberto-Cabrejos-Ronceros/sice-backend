@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${numero}">Cargo</title>
+    <style>
+        @page { size: A4; margin: 18mm 16mm; }
+        body { font-family: Helvetica, Arial, sans-serif; font-size: 10.5pt; color: #1f2933; }
+        .cabecera { border-bottom: 2px solid #8b1d1d; padding-bottom: 6px; margin-bottom: 14px; }
+        .entidad { font-size: 9pt; color: #52606d; }
+        h1 { font-size: 15pt; margin: 4px 0 0 0; color: #8b1d1d; }
+        table { width: 100%; border-collapse: collapse; }
+        .datos td { padding: 3px 0; vertical-align: top; }
+        .datos td.etiqueta { width: 32%; color: #52606d; }
+        .docs th, .docs td { border: 1px solid #cbd2d9; padding: 4px; font-size: 8.5pt; text-align: left; }
+        .docs th { background: #f0f4f8; }
+        .hash { font-family: Courier, monospace; font-size: 7pt; word-break: break-all; }
+        .pie { margin-top: 18px; font-size: 8.5pt; color: #52606d; }
+        .qr { float: right; width: 120px; height: 120px; margin-left: 12px; }
+    </style>
+</head>
+<body>
+<div class="cabecera">
+    <div class="entidad">GOBIERNO REGIONAL DE ICA · DIRECCIÓN REGIONAL DE EDUCACIÓN DE ICA</div>
+    <h1>Cargo electrónico de recepción</h1>
+    <div th:text="${numero}">CARGO-2026-000001</div>
+</div>
+
+<img class="qr" th:src="${qr}" alt="Código QR de consulta"/>
+
+<table class="datos">
+    <tr><td class="etiqueta">Expediente</td><td th:text="${expediente}"></td></tr>
+    <tr><td class="etiqueta">Fecha y hora (sello de tiempo)</td><td th:text="${fecha}"></td></tr>
+    <tr><td class="etiqueta">Tipo de trámite</td><td th:text="${tipoTramite}"></td></tr>
+    <tr><td class="etiqueta">Asunto</td><td th:text="${asunto}"></td></tr>
+    <tr><td class="etiqueta">Solicitante</td><td th:text="${solicitante}"></td></tr>
+    <tr><td class="etiqueta">Estado</td><td th:text="${estado}"></td></tr>
+    <tr><td class="etiqueta">Motivo</td><td th:text="${motivo}"></td></tr>
+    <tr><td class="etiqueta">Emitido por</td><td th:text="${emisor}"></td></tr>
+</table>
+
+<h3>Documentos recibidos</h3>
+<table class="docs">
+    <thead><tr><th>Requisito</th><th>Archivo</th><th>Versión</th><th>SHA-256</th></tr></thead>
+    <tbody>
+    <tr th:each="d : ${documentos}">
+        <td th:text="${d.requisito}"></td>
+        <td th:text="${d.nombre}"></td>
+        <td th:text="${d.version}"></td>
+        <td class="hash" th:text="${d.sha256}"></td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(documentos)}"><td colspan="4">Sin documentos adjuntos.</td></tr>
+    </tbody>
+</table>
+
+<div class="pie">
+    Este cargo acredita la recepción del expediente en la fecha y hora indicadas. La integridad de cada
+    documento puede comprobarse recalculando su hash SHA-256. Consulte el estado del expediente en
+    <span th:text="${enlace}"></span> o escaneando el código QR.
+</div>
+</body>
+</html>
