@@ -1,0 +1,27 @@
+# Backend
+target/
+data/
+*.iml
+.idea/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/test-results/
+frontend/playwright-report/
+
+# Infra y secretos
+infra/.env
+backend/.env
+infra/secretos/*.pem
+
+# Sistema
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+
+
+# Configuración local del entorno de vista previa de Claude Code (rutas de esta PC)
+.claude/launch.json
